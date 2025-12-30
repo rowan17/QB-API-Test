@@ -1,0 +1,10 @@
+{
+  "Id": "123",
+  "TxnDate": "2024-01-10",
+  "CustomerRef": { "value": "CUST-1", "name": "Customer 1" },
+  "TotalAmt": 150.00,
+  "Line": [
+    { "Id": "1", "Amount": 100.00, "DetailType": "SalesItemLineDetail", "SalesItemLineDetail": { "ItemRef": { "value": "ITEM-1" }, "Qty": 2 } },
+    { "Id": "2", "Amount": 50.00, "DetailType": "SalesItemLineDetail", "SalesItemLineDetail": { "ItemRef": { "value": "ITEM-2" }, "Qty": 1 } }
+  ]
+}

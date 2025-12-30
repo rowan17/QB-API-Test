@@ -1,0 +1,27 @@
+version: '3.8'
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong!Passw0rd
+    ports:
+      - 1433:1433
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P 'YourStrong!Passw0rd' -Q 'SELECT 1' || exit 1"]
+    volumes:
+      - mssql-data:/var/opt/mssql
+
+  app:
+    build: .
+    environment:
+      - DB_SERVER=mssql
+      - DB_USER=sa
+      - DB_PASSWORD=YourStrong!Passw0rd
+      - DB_DATABASE=QBO_SourceOfTruth
+      - QBO_REALM_ID=REPLACE_ME
+    depends_on:
+      - mssql
+
+volumes:
+  mssql-data:
